@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Амур — Автомойка и Химчистка в Краснодаре</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg: #0A0A0A;
+            --surface: #141414;
+            --surface-hover: #1C1C1C;
+            --text: #FFFFFF;
+            --text-muted: #888888;
+            --accent: #FF4500; /* Неоново-оранжевый */
+            --accent-hover: #E03D00;
+            --border: #2A2A2A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(rgba(255, 69, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 69, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        h1, h2, h3, .logo, .btn, .price { font-family: 'Russo One', sans-serif; text-transform: uppercase; }
+
+        /* ХЕДЕР */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            background: rgba(10, 10, 10, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 28px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+        .logo::before { content: 'A'; color: var(--bg); background: var(--accent); padding: 2px 10px; border-radius: 4px; font-size: 24px; }
+        .header-contacts { display: flex; align-items: center; gap: 20px; }
+        .phone { font-family: 'Russo One', sans-serif; font-size: 18px; color: var(--text); text-decoration: none; transition: 0.3s; }
+        .phone:hover { color: var(--accent); }
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--accent-hover); box-shadow: 0 0 20px rgba(255, 69, 0, 0.4); transform: scale(1.02); }
+
+        /* ГЕРОЙ */
+        .hero {
+            position: relative;
+            padding: 140px 5% 100px;
+            background: linear-gradient(90deg, #0A0A0A 30%, rgba(10,10,10,0.6) 100%), url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=2000&auto=format&fit=crop') center/cover;
+            border-bottom: 2px solid var(--border);
+        }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 18px; color: #ccc; margin-bottom: 40px; }
+        .hero-features { display: flex; gap: 15px; flex-wrap: wrap; }
+        .feature-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        /* УСЛУГИ */
+        .services { padding: 100px 5%; }
+        .section-title { font-size: 42px; text-align: center; margin-bottom: 60px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 30px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card:hover { background: var(--surface-hover); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .service-card h3 { font-size: 22px; margin-bottom: 10px; color: #fff; }
+        .service-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+        .price { font-size: 28px; color: var(--accent); }
+
+        /* ФОРМА */
+        .booking { padding: 100px 5%; background: var(--surface); border-top: 2px solid var(--border); }
+        .booking-container { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .booking-text h2 { font-size: 48px; margin-bottom: 20px; }
+        .booking-text p { color: var(--text-muted); margin-bottom: 30px; font-size: 16px; }
+        .contact-info { display: flex; flex-direction: column; gap: 15px; }
+        .contact-item { display: flex; gap: 15px; align-items: center; font-size: 16px; }
+        .contact-icon { color: var(--accent); font-size: 24px; }
+
+        .form-box { background: var(--bg); padding: 40px; border: 1px solid var(--border); border-radius: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 15px; background: var(--surface); border: 1px solid var(--border);
+            color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; border-radius: 4px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+        .form-box .btn { width: 100%; padding: 16px; font-size: 16px; margin-top: 10px; }
+
+        /* ФУТЕР */
+        footer { text-align: center; padding: 40px 5%; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .booking-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 42px; }
+            header { flex-direction: column; gap: 15px; }
+            .header-contacts { flex-direction: column; width: 100%; }
+            .header-contacts .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Амур</div>
+        <div class="header-contacts">
+            <a href="tel:+79230579388" class="phone">+7 (923) 057-93-88</a>
+            <a href="#booking" class="btn">Записаться</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Скорость.<br>Блеск. <span>Амур.</span></h1>
+            <p>Профессиональная автомойка и химчистка в Краснодаре. Работаем без компромиссов — используем трехфазную мойку и премиальную химию.</p>
+            <div class="hero-features">
+                <div class="feature-badge">🕒 Пн-Сб: 9:00–20:00</div>
+                <div class="feature-badge">💳 Оплата картой</div>
+                <div class="feature-badge">✨ Химчистка салона</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <h3>Мойка Экспресс</h3>
+                    <p>Двухфазная мойка кузова + коврики, без сушки.</p>
+                </div>
+                <div class="price">800 ₽</div>
+            </div>
+            <div class="service-card">
+                <div>
+                    <h3>Комплексная мойка</h3>
+                    <p>Трёхфазная мойка кузова + пылесос салона + влажная уборка.</p>
+                </div>
+                <div class="price">1 500 ₽</div>
+            </div>
+            <div class="service-card">
+                <div>
+                    <h3>Химчистка салона</h3>
+                    <p>Глубокая химчистка автомобиля без разбора + мойка кузова.</p>
+                </div>
+                <div class="price">10 000 ₽</div>
+            </div>
+            <div class="service-card">
+                <div>
+                    <h3>Предпродажная подготовка</h3>
+                    <p>Лёгкая химчистка салона без разбора + мойка кузова + нанесение воска.</p>
+                </div>
+                <div class="price">7 000 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <div class="booking-container">
+            <div class="booking-text">
+                <h2>Записаться на мойку</h2>
+                <p>Оставьте заявку, и мы перезвоним для подтверждения времени. Или свяжитесь с нами напрямую.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>г. Краснодар, ул. Новороссийская, 7Б</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>+7 (923) 057-93-88</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕒</span>
+                        <span>Пн-Сб: 09:00–20:00 (Вс - выходной)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-box">
+                <!-- ЗАМЕНИ ПОЧТУ НИЖЕ НА СВОЮ -->
+                <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Новая запись на мойку (Амур, Краснодар)!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://yandex.ru/maps/-/CXsW72y3">
+
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" name="Имя" placeholder="Иван" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" name="Телефон" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Услуга</label>
+                        <select name="Услуга" required>
+                            <option value="" disabled selected>Выберите услугу</option>
+                            <option value="Мойка Экспресс">Мойка Экспресс (800 ₽)</option>
+                            <option value="Комплексная мойка">Комплексная мойка (1500 ₽)</option>
+                            <option value="Химчистка">Химчистка салона (10000 ₽)</option>
+                            <option value="Предпродажная">Предпродажная подготовка (7000 ₽)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата и время</label>
+                        <input type="datetime-local" name="Дата_время" required>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Автомойка «Амур»</strong> · г. Краснодар, ул. Новороссийская, 7Б</p>
+        <p>+7 (923) 057-93-88 · Пн-Сб 09:00–20:00</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #555;">Демо-лендинг для ознакомления.</p>
+    </footer>
+
+</body>
+</html>
